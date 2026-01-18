@@ -1,0 +1,22 @@
+services:
+  filebrowser:
+    image: filebrowser/filebrowser:latest
+    container_name: filebrowser
+    user: "1000:1000" # Use your Linux UID:GID (usually 1000:1000)
+    ports:
+      - "8085:80" # Access it at http://[Tailscale-IP]:8085
+    command: ["--address", "0.0.0.0", "--port", "80", "--database", "/database/filebrowser.db"]
+    volumes:
+      - /home/ben/files:/srv # Change this to the folder you want to browse
+      - ./filebrowser.db:/database/filebrowser.db
+      - ./settings.json:/config/settings.json
+    environment:
+      - PUID=1000
+      - PGID=1000
+    restart: unless-stopped
+    networks:
+      - proxy-nw
+
+networks:
+  proxy-nw:
+    external: true

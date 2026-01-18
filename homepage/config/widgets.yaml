@@ -1,0 +1,15 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/info-widgets/
+- resources:
+    cpu: true
+    memory: true
+    disk: 
+      - /
+
+- openmeteo:
+    label: Local Weather
+    latitude: 51.44   # Replace with your lat
+    longitude: -0.959  # Replace with your long
+    units: metric       # or imperial
+    cache: 5            # Cache for 5 mins

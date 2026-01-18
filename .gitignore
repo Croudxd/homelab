@@ -1,0 +1,8 @@
+.env
+seafile/db
+immich/postgres/
+immich/library/
+seafile/shared/
+filebrowser/filebrowser.db
+nginx/data
+

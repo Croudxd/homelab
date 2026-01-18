@@ -1,0 +1,25 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/services/
+
+- Dashboards:
+    - Cockpit:
+        icon: cockpit.png
+        href: http://daffodil.snapper-stargazer.ts.net:9090 # Your local IP
+        showStats: true # Shows CPU/RAM usage on the card
+    - Nginx:
+        icon: nginx.png
+        href: http://daffodil.snapper-stargazer.ts.net:81 # Your local IP
+        showStats: true # Shows CPU/RAM usage on the card
+
+- Storage: # This is the category header
+    - File Browser:
+        icon: filebrowser.png
+        href: http://daffodil.snapper-stargazer.ts.net:8085/files # Your local IP
+        description: Personal Cloud
+        showStats: true # Shows CPU/RAM usage on the card
+    -  Immich:
+        icon: immich.png
+        href: http://daffodil.snapper-stargazer.ts.net:2283 # Your local IP
+        description: Personal photo Cloud
+        showStats: true # Shows CPU/RAM usage on the card

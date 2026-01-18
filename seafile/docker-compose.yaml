@@ -1,0 +1,40 @@
+services:
+  db:
+    image: mariadb:10.11
+    container_name: seafile-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MY_SQL_ROOT_PW}  # Change this
+      - MYSQL_LOG_CONSOLE=true
+    volumes:
+      - /shared/seafile/db:/var/lib/mysql
+    restart: always
+
+  memcached:
+    image: memcached:1.6
+    container_name: seafile-memcached
+    restart: always
+
+  redis:
+    image: redis:7.0
+    container_name: seafile-redis
+    restart: always
+
+  seafile:
+    image: seafileltd/seafile-mc:latest
+    container_name: seafile
+    ports:
+      - "8020:80"  # We connect your server's 8020 to Seafile's 80
+    volumes:
+      - /shared/seafile/data:/shared
+    environment:
+      - DB_HOST=${DB_HOST}
+      - DB_ROOT_PASSWD=${DB_ROOT_PW}
+      - TIME_ZONE=Etc/UTC
+      - SEAFILE_ADMIN_EMAIL=${SEAFILE_ADMIN_EMAIL}
+      - SEAFILE_ADMIN_PASSWORD=${SEAFILE_ADMIN_PW}
+      - SEAFILE_SERVER_HOSTNAME=${HOSTNAME}
+    depends_on:
+      - db
+      - memcached
+      - redis
+    restart: always
